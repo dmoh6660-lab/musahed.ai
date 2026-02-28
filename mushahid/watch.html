@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهد - حل واربح</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', -apple-system, sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8d9cc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #ffffffdd;
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #b48b6a;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #8b5a2b;
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-size: 0.7rem;
+            display: block;
+            color: #b48b6a;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .points {
+            background: #8b5a2b;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .profile-circle {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(145deg, #8b5a2b, #b48b6a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .profile-circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(139, 90, 43, 0.3);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 70px;
+            left: 6%;
+            background: white;
+            border-radius: 30px;
+            width: 300px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border: 1px solid #e8d9cc;
+            display: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-header {
+            background: linear-gradient(145deg, #8b5a2b, #b48b6a);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .dropdown-header h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .dropdown-header p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .dropdown-stats {
+            padding: 1rem;
+            border-bottom: 1px solid #e8d9cc;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #e8d9cc;
+        }
+
+        .stat-label {
+            color: #6b4f3a;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            color: #8b5a2b;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .history-section {
+            padding: 1rem;
+            border-bottom: 1px solid #e8d9cc;
+        }
+
+        .history-title {
+            color: #8b5a2b;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            color: #6b4f3a;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .history-date {
+            color: #b48b6a;
+        }
+
+        .dropdown-footer {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .menu-btn {
+            padding: 0.6rem;
+            background: #f9f5f0;
+            border: none;
+            border-radius: 40px;
+            color: #8b5a2b;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .menu-btn:hover {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid #8b5a2b;
+        }
+
+        .logout-btn:hover {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1.5rem 6%;
+            flex: 1;
+        }
+
+        /* شريط التقدم للنقاط */
+        .progress-bar-container {
+            background: white;
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 20px rgba(139, 90, 43, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .progress-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .progress-icon {
+            font-size: 2rem;
+        }
+
+        .progress-text h4 {
+            color: #8b5a2b;
+            font-size: 1.1rem;
+        }
+
+        .progress-text p {
+            color: #6b4f3a;
+            font-size: 0.9rem;
+        }
+
+        .progress-steps {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .steps-bar {
+            width: 100%;
+            height: 10px;
+            background: #e8d9cc;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 0.3rem;
+        }
+
+        .steps-fill {
+            height: 100%;
+            background: #8b5a2b;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .steps-text {
+            text-align: center;
+            color: #6b4f3a;
+            font-size: 0.8rem;
+        }
+
+        .watch-card {
+            background: white;
+            border-radius: 60px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(139, 90, 43, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .hero-text {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 2.2rem;
+            color: #2c1810;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text .highlight {
+            color: #8b5a2b;
+            font-weight: 900;
+        }
+
+        .hero-text p {
+            color: #6b4f3a;
+            font-size: 1.1rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            background: #f9f5f0;
+            border-radius: 30px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #8b5a2b;
+        }
+
+        .stat-label {
+            color: #6b4f3a;
+            font-size: 0.9rem;
+        }
+
+        /* شاشة البداية */
+        .start-screen {
+            display: block;
+            text-align: center;
+        }
+
+        .start-btn {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(145deg, #8b5a2b, #b48b6a);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 2rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(139, 90, 43, 0.3);
+            transition: all 0.3s ease;
+            border: 4px solid white;
+            line-height: 1.3;
+            padding: 0 1rem;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 60px rgba(139, 90, 43, 0.4);
+        }
+
+        .start-btn .small-text {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 0.3rem;
+        }
+
+        /* شاشة العملية الحسابية */
+        .quiz-screen {
+            display: none;
+        }
+
+        .quiz-screen h2 {
+            text-align: center;
+            color: #2c1810;
+            margin-bottom: 1rem;
+        }
+
+        .question-box {
+            background: #f9f5f0;
+            border-radius: 50px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+        }
+
+        .question {
+            font-size: 3.5rem;
+            color: #8b5a2b;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-btn {
+            padding: 1.5rem;
+            background: white;
+            border: 2px solid #e8d9cc;
+            border-radius: 40px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c1810;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover {
+            background: #8b5a2b;
+            color: white;
+            border-color: #8b5a2b;
+        }
+
+        .option-btn.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .option-btn.wrong {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .quiz-message {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            min-height: 2rem;
+            text-align: center;
+        }
+
+        /* شاشة الإعلان (مخفية تماماً) */
+        .ad-screen {
+            display: none;
+        }
+
+        .ad-box {
+            background: #000;
+            border-radius: 40px;
+            padding: 3rem;
+            margin: 2rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .ad-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .ad-timer {
+            font-size: 4rem;
+            color: #8b5a2b;
+            font-weight: 900;
+            margin: 1rem 0;
+            background: white;
+            display: inline-block;
+            padding: 1rem 3rem;
+            border-radius: 60px;
+        }
+
+        /* شاشة النتيجة */
+        .result-screen {
+            display: none;
+        }
+
+        .result-box {
+            background: #f9f5f0;
+            border-radius: 50px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-title.success {
+            color: #28a745;
+        }
+
+        .result-title.failure {
+            color: #dc3545;
+        }
+
+        .result-points {
+            font-size: 1.5rem;
+            color: #8b5a2b;
+            margin-bottom: 2rem;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .continue-btn {
+            padding: 0.8rem 2rem;
+            background: #8b5a2b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .continue-btn:hover {
+            background: #6b431d;
+            transform: translateY(-2px);
+        }
+
+        .home-btn {
+            padding: 0.8rem 2rem;
+            background: transparent;
+            color: #8b5a2b;
+            border: 2px solid #8b5a2b;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .home-btn:hover {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: #f9f5f0;
+            border-radius: 30px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card h4 {
+            color: #8b5a2b;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .feature-card p {
+            color: #6b4f3a;
+            font-size: 0.8rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 1rem;
+            color: #8b5a2b;
+        }
+
+        @media (max-width: 768px) {
+            .start-btn {
+                width: 200px;
+                height: 200px;
+                font-size: 1.5rem;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .question {
+                font-size: 2.5rem;
+            }
+            
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-bar-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            مشاهد
+            <span>حل واربح</span>
+        </a>
+        <div class="user-menu">
+            <div class="points" id="pointsDisplay">جاري التحميل...</div>
+            <div class="profile-circle" onclick="toggleDropdown()">
+                👤
+            </div>
+        </div>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-header">
+                <h3 id="profileName">جاري التحميل...</h3>
+                <p id="profileEmail">جاري التحميل...</p>
+            </div>
+            
+            <div class="dropdown-stats">
+                <div class="stat-row">
+                    <span class="stat-label">💰 إجمالي النقاط</span>
+                    <span class="stat-value" id="totalPointsStats">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">📊 عمليات اليوم</span>
+                    <span class="stat-value" id="todayAdsStats">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">🔄 إجمالي العمليات</span>
+                    <span class="stat-value" id="totalViewsStats">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">🎁 استبدالات النقاط</span>
+                    <span class="stat-value" id="redemptionsStats">0</span>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <div class="history-title">🕒 آخر العمليات</div>
+                <div id="historyList">
+                    <div class="loading">جاري التحميل...</div>
+                </div>
+            </div>
+
+            <div class="dropdown-footer">
+                <button class="menu-btn" onclick="window.location.href='profile.html'">
+                    👤 الملف الشخصي
+                </button>
+                <button class="menu-btn" onclick="window.location.href='history.html'">
+                    📊 سجل العمليات
+                </button>
+                <button class="menu-btn" onclick="window.location.href='redeem.html'">
+                    🎁 استبدال النقاط
+                </button>
+                <button class="menu-btn logout-btn" onclick="logout()">
+                    🚪 تسجيل خروج
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main">
+        <!-- شريط التقدم للنقاط -->
+        <div class="progress-bar-container" id="progressBar">
+            <div class="progress-info">
+                <span class="progress-icon">⭐</span>
+                <div class="progress-text">
+                    <h4>التقدم نحو النقطة</h4>
+                    <p id="progressDescription">كل 3 إجابات صحيحة = 1 نقطة</p>
+                </div>
+            </div>
+            <div class="progress-steps">
+                <div class="steps-bar">
+                    <div class="steps-fill" id="stepsFill" style="width: 0%;"></div>
+                </div>
+                <div class="steps-text" id="stepsText">0/3</div>
+            </div>
+        </div>
+
+        <div class="watch-card">
+            <!-- شاشة البداية -->
+            <div id="startScreen" class="start-screen">
+                <div class="hero-text">
+                    <h1>
+                        <span class="highlight">🧮 حل عملية</span>
+                        واربح نقاط!
+                    </h1>
+                    <p>كل 3 إجابات صحيحة = 1 نقطة</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-number" id="todayPointsStat">0</div>
+                        <div class="stat-label">نقاط اليوم</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalPointsStat">0</div>
+                        <div class="stat-label">إجمالي النقاط</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="questionsSolvedStat">0</div>
+                        <div class="stat-label">عمليات محلولة</div>
+                    </div>
+                </div>
+
+                <button class="start-btn" onclick="startQuiz()">
+                    ابدأ<br>التحدي
+                    <span class="small-text">🧮</span>
+                </button>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🧮</div>
+                        <h4>عمليات متوسطة</h4>
+                        <p>جمع، طرح، ضرب بسيط</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h4>نتيجة بعد 3</h4>
+                        <p>كل 3 إجابات = نقطة</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎮</div>
+                        <h4>بطاقات ألعاب</h4>
+                        <p>استبدال سهل</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شاشة العملية الحسابية -->
+            <div id="quizScreen" class="quiz-screen">
+                <h2>🧮 حل العملية</h2>
+                <div class="question-box">
+                    <div class="question" id="question">5 + 3 = ؟</div>
+                    <div class="options-grid" id="optionsContainer">
+                        <!-- الأزرار تضاف هنا بالجافاسكريبت -->
+                    </div>
+                    <div id="quizMessage" class="quiz-message"></div>
+                </div>
+            </div>
+
+            <!-- شاشة الإعلان (مخفية) -->
+            <div id="adScreen" class="ad-screen">
+                <div class="ad-box">
+                    <div class="ad-icon">🎥</div>
+                    <div class="ad-timer" id="adTimer">15</div>
+                    <p>ثانية متبقية</p>
+                </div>
+            </div>
+
+            <!-- شاشة النتيجة -->
+            <div id="resultScreen" class="result-screen">
+                <div class="result-box" id="resultBox">
+                    <!-- المحتوى يتغير حسب النتيجة -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // ================== إعدادات Supabase ==================
+        const supabaseUrl = 'https://bybisjlyjjwprruzukrx.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5Ymlzamx5amp3cHJydXp1a3J4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxMDk5NTMsImV4cCI6MjA4NzY4NTk1M30.zzhjbZ-WpcZ1TfS1xeMS5u0qKZN1rn-TimnW8tVnfGM';
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+        // ================== متغيرات عامة ==================
+        let currentUser = null;
+        let currentProfile = null;
+        let timerInterval = null;
+        let timeLeft = 5; // وقت قصير للإعلان (يمكن تعديله)
+        let currentQuestion = null;
+        let answered = false;
+        let correctCount = 0; // عدد الإجابات الصحيحة نحو النقطة
+        const POINTS_PER_REWARD = 3; // كل 3 إجابات = نقطة
+
+        // أسئلة متوسطة (50 سؤالاً)
+        const questions = [
+            // جمع (نواتج حتى 20)
+            { question: "7 + 8 = ؟", answer: 15, options: [15, 16, 14, 17] },
+            { question: "9 + 6 = ؟", answer: 15, options: [15, 14, 16, 13] },
+            { question: "12 + 5 = ؟", answer: 17, options: [17, 16, 18, 15] },
+            { question: "8 + 9 = ؟", answer: 17, options: [17, 16, 18, 15] },
+            { question: "14 + 3 = ؟", answer: 17, options: [17, 16, 18, 15] },
+            { question: "11 + 7 = ؟", answer: 18, options: [18, 17, 19, 16] },
+            { question: "13 + 4 = ؟", answer: 17, options: [17, 16, 18, 15] },
+            { question: "15 + 2 = ؟", answer: 17, options: [17, 16, 18, 15] },
+            { question: "6 + 7 = ؟", answer: 13, options: [13, 12, 14, 11] },
+            { question: "8 + 5 = ؟", answer: 13, options: [13, 12, 14, 11] },
+            { question: "9 + 4 = ؟", answer: 13, options: [13, 12, 14, 11] },
+            { question: "7 + 6 = ؟", answer: 13, options: [13, 12, 14, 11] },
+            { question: "10 + 8 = ؟", answer: 18, options: [18, 17, 19, 16] },
+            { question: "12 + 6 = ؟", answer: 18, options: [18, 17, 19, 16] },
+            { question: "14 + 4 = ؟", answer: 18, options: [18, 17, 19, 16] },
+            { question: "15 + 3 = ؟", answer: 18, options: [18, 17, 19, 16] },
+            { question: "11 + 9 = ؟", answer: 20, options: [20, 19, 21, 18] },
+            { question: "13 + 7 = ؟", answer: 20, options: [20, 19, 21, 18] },
+            { question: "14 + 6 = ؟", answer: 20, options: [20, 19, 21, 18] },
+            { question: "8 + 12 = ؟", answer: 20, options: [20, 19, 21, 18] },
+            // طرح (نواتج موجبة)
+            { question: "15 - 7 = ؟", answer: 8, options: [8, 7, 9, 6] },
+            { question: "17 - 9 = ؟", answer: 8, options: [8, 7, 9, 6] },
+            { question: "13 - 5 = ؟", answer: 8, options: [8, 7, 9, 6] },
+            { question: "14 - 6 = ؟", answer: 8, options: [8, 7, 9, 6] },
+            { question: "16 - 8 = ؟", answer: 8, options: [8, 7, 9, 6] },
+            { question: "18 - 9 = ؟", answer: 9, options: [9, 8, 10, 7] },
+            { question: "20 - 11 = ؟", answer: 9, options: [9, 8, 10, 7] },
+            { question: "15 - 6 = ؟", answer: 9, options: [9, 8, 10, 7] },
+            { question: "13 - 4 = ؟", answer: 9, options: [9, 8, 10, 7] },
+            { question: "12 - 3 = ؟", answer: 9, options: [9, 8, 10, 7] },
+            { question: "19 - 10 = ؟", answer: 9, options: [9, 8, 10, 7] },
+            { question: "17 - 8 = ؟", answer: 9, options: [9, 8, 10, 7] },
+            { question: "14 - 5 = ؟", answer: 9, options: [9, 8, 10, 7] },
+            { question: "16 - 7 = ؟", answer: 9, options: [9, 8, 10, 7] },
+            // ضرب بسيط (جدول 2,3,4,5)
+            { question: "3 × 4 = ؟", answer: 12, options: [12, 10, 14, 16] },
+            { question: "4 × 5 = ؟", answer: 20, options: [20, 18, 22, 15] },
+            { question: "2 × 6 = ؟", answer: 12, options: [12, 10, 14, 8] },
+            { question: "3 × 5 = ؟", answer: 15, options: [15, 12, 18, 10] },
+            { question: "4 × 4 = ؟", answer: 16, options: [16, 14, 18, 12] },
+            { question: "5 × 3 = ؟", answer: 15, options: [15, 12, 18, 10] },
+            { question: "2 × 7 = ؟", answer: 14, options: [14, 12, 16, 10] },
+            { question: "3 × 3 = ؟", answer: 9, options: [9, 6, 12, 8] },
+            { question: "4 × 3 = ؟", answer: 12, options: [12, 10, 14, 8] },
+            { question: "5 × 2 = ؟", answer: 10, options: [10, 8, 12, 6] },
+            { question: "2 × 8 = ؟", answer: 16, options: [16, 14, 18, 12] },
+            { question: "3 × 6 = ؟", answer: 18, options: [18, 16, 20, 14] },
+            { question: "4 × 2 = ؟", answer: 8, options: [8, 6, 10, 4] },
+            { question: "5 × 4 = ؟", answer: 20, options: [20, 18, 22, 16] },
+            { question: "2 × 9 = ؟", answer: 18, options: [18, 16, 20, 14] },
+            { question: "3 × 7 = ؟", answer: 21, options: [21, 18, 24, 20] }
+        ];
+
+        let lastQuestionIndex = -1;
+
+        window.onload = async function() {
+            await loadUserData();
+            updateProgressBar();
+        };
+
+        async function loadUserData() {
+            try {
+                const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+                if (userError || !user) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                currentUser = user;
+                const { data: profile, error: profileError } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', user.id)
+                    .single();
+                if (profileError) {
+                    console.error('خطأ في جلب الملف الشخصي:', profileError);
+                } else {
+                    currentProfile = profile;
+                }
+                const { data: history, error: historyError } = await supabaseClient
+                    .from('watch_history')
+                    .select('*')
+                    .eq('user_id', user.id)
+                    .order('watched_at', { ascending: false })
+                    .limit(5);
+                updateDisplay(profile, history);
+            } catch (error) {
+                console.error('خطأ في تحميل البيانات:', error);
+            }
+        }
+
+        function updateDisplay(profile, history) {
+            if (!profile) return;
+            document.getElementById('profileName').textContent = profile.name || 'مستخدم';
+            document.getElementById('profileEmail').textContent = currentUser?.email || '';
+            document.getElementById('pointsDisplay').textContent = profile.points + ' نقطة';
+            
+            document.getElementById('totalPointsStats').textContent = profile.points || 0;
+            document.getElementById('todayAdsStats').textContent = profile.today_views || 0;
+            document.getElementById('totalViewsStats').textContent = profile.total_views || 0;
+            document.getElementById('redemptionsStats').textContent = profile.redemptions || 0;
+
+            document.getElementById('totalPointsStat').textContent = profile.points || 0;
+            document.getElementById('questionsSolvedStat').textContent = profile.total_views || 0;
+
+            const historyList = document.getElementById('historyList');
+            if (!history || history.length === 0) {
+                historyList.innerHTML = '<div class="loading">لا توجد عمليات بعد</div>';
+            } else {
+                historyList.innerHTML = '';
+                history.forEach(item => {
+                    const date = new Date(item.watched_at);
+                    const timeString = date.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                    historyList.innerHTML += `
+                        <div class="history-item">
+                            <span>${timeString}</span>
+                            <span class="history-date">+${item.points_earned} نقطة</span>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        function updateProgressBar() {
+            const percent = (correctCount / POINTS_PER_REWARD) * 100;
+            document.getElementById('stepsFill').style.width = percent + '%';
+            document.getElementById('stepsText').innerHTML = `${correctCount}/${POINTS_PER_REWARD}`;
+        }
+
+        function toggleDropdown() {
+            document.getElementById('dropdownMenu').classList.toggle('show');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.profile-circle')) {
+                const dropdown = document.getElementById('dropdownMenu');
+                if (dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
+                }
+            }
+        };
+
+        // ===== نظام الأسئلة والإعلان =====
+
+        function getRandomQuestion() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * questions.length);
+            } while (randomIndex === lastQuestionIndex && questions.length > 1);
+            lastQuestionIndex = randomIndex;
+            return questions[randomIndex];
+        }
+
+        function startQuiz() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            loadNewQuestion();
+        }
+
+        function loadNewQuestion() {
+            currentQuestion = getRandomQuestion();
+            document.getElementById('question').textContent = currentQuestion.question;
+            
+            const shuffled = [...currentQuestion.options].sort(() => Math.random() - 0.5);
+            let optionsHtml = '';
+            shuffled.forEach(option => {
+                optionsHtml += `<button class="option-btn" onclick="checkAnswer(${option})">${option}</button>`;
+            });
+            document.getElementById('optionsContainer').innerHTML = optionsHtml;
+            
+            document.getElementById('quizMessage').innerHTML = '';
+            answered = false;
+        }
+
+        function checkAnswer(answer) {
+            if (answered) return;
+            answered = true;
+            
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            if (answer === currentQuestion.answer) {
+                document.getElementById('quizMessage').innerHTML = '✅ إجابة صحيحة! جاري التحميل...';
+                document.getElementById('quizMessage').style.color = '#28a745';
+                
+                buttons.forEach(btn => {
+                    if (parseInt(btn.textContent) === currentQuestion.answer) {
+                        btn.classList.add('correct');
+                    }
+                });
+                
+                // نذهب إلى الإعلان
+                setTimeout(() => {
+                    startAd();
+                }, 500);
+            } else {
+                document.getElementById('quizMessage').innerHTML = '❌ إجابة خاطئة! حاول مرة أخرى';
+                document.getElementById('quizMessage').style.color = '#dc3545';
+                
+                buttons.forEach(btn => {
+                    if (parseInt(btn.textContent) === answer) {
+                        btn.classList.add('wrong');
+                    }
+                    if (parseInt(btn.textContent) === currentQuestion.answer) {
+                        btn.classList.add('correct');
+                    }
+                });
+                
+                setTimeout(() => {
+                    showResult(false);
+                }, 1000);
+            }
+        }
+
+        function startAd() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('adScreen').style.display = 'block';
+            
+            timeLeft = 15; // 15 ثانية
+            document.getElementById('adTimer').textContent = timeLeft;
+            
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('adTimer').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    afterAd();
+                }
+            }, 1000);
+        }
+
+        async function afterAd() {
+            // تسجيل مشاهدة الإعلان في قاعدة البيانات (لأغراض إحصائية)
+            try {
+                const { error: insertError } = await supabaseClient
+                    .from('watch_history')
+                    .insert({
+                        user_id: currentUser.id,
+                        points_earned: 0 // لا نضيف نقاط هنا، النقاط تضاف لاحقاً عند الوصول للعدد المطلوب
+                    });
+                if (insertError) console.error('خطأ في تسجيل المشاهدة:', insertError);
+            } catch (e) { console.error(e); }
+
+            // زيادة عدد الإجابات الصحيحة
+            correctCount++;
+            updateProgressBar();
+
+            // إذا وصلنا للعدد المطلوب، نضيف نقطة
+            if (correctCount >= POINTS_PER_REWARD) {
+                await addPointAndResetCounter();
+            } else {
+                // لم نصل بعد، نظهر رسالة تشجيعية
+                const remaining = POINTS_PER_REWARD - correctCount;
+                showResult(true, false, remaining);
+            }
+        }
+
+        async function addPointAndResetCounter() {
+            try {
+                // إضافة نقطة للمستخدم
+                const { error: updateError } = await supabaseClient.rpc('increment_points', {
+                    user_id: currentUser.id,
+                    points: 1
+                });
+                if (updateError) throw updateError;
+
+                // إعادة تعيين العداد
+                correctCount = 0;
+                updateProgressBar();
+
+                // تحديث البيانات المحلية
+                const { data: profile } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', currentUser.id)
+                    .single();
+                if (profile) {
+                    currentProfile = profile;
+                    document.getElementById('pointsDisplay').textContent = profile.points + ' نقطة';
+                    document.getElementById('totalPointsStat').textContent = profile.points;
+                }
+
+                showResult(true, true);
+            } catch (error) {
+                console.error('خطأ في إضافة النقطة:', error);
+                showResult(false);
+            }
+        }
+
+        function showResult(success, earnedPoint = false, remaining = 0) {
+            document.getElementById('adScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            const resultBox = document.getElementById('resultBox');
+            
+            if (!success) {
+                resultBox.innerHTML = `
+                    <div class="result-icon">😢</div>
+                    <div class="result-title failure">للأسف</div>
+                    <div class="result-points">إجابة خاطئة</div>
+                    <div class="result-actions">
+                        <button class="continue-btn" onclick="continueChallenge()">حاول مرة أخرى</button>
+                        <a href="index.html" class="home-btn">الرئيسية</a>
+                    </div>
+                `;
+            } else if (earnedPoint) {
+                resultBox.innerHTML = `
+                    <div class="result-icon">🎉</div>
+                    <div class="result-title success">أحسنت!</div>
+                    <div class="result-points">+1 نقطة</div>
+                    <div class="result-actions">
+                        <button class="continue-btn" onclick="continueChallenge()">استمرار</button>
+                        <a href="redeem.html" class="home-btn">استبدال</a>
+                    </div>
+                `;
+            } else {
+                resultBox.innerHTML = `
+                    <div class="result-icon">✅</div>
+                    <div class="result-title success">إجابة صحيحة!</div>
+                    <div class="result-points">تحتاج ${remaining} إجابات أخرى لربح نقطة</div>
+                    <div class="result-actions">
+                        <button class="continue-btn" onclick="continueChallenge()">استمرار</button>
+                        <a href="index.html" class="home-btn">الرئيسية</a>
+                    </div>
+                `;
+            }
+        }
+
+        function continueChallenge() {
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            loadNewQuestion();
+        }
+
+        async function logout() {
+            await supabaseClient.auth.signOut();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

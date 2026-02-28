@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهد - الملف الشخصي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', -apple-system, sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8d9cc 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #ffffffdd;
+            backdrop-filter: blur(10px);
+            padding: 1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #b48b6a;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #8b5a2b;
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            display: block;
+            color: #b48b6a;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .points {
+            background: #8b5a2b;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 2px solid #8b5a2b;
+            color: #8b5a2b;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 50px;
+            padding: 3rem;
+            box-shadow: 0 30px 60px rgba(139, 90, 43, 0.1);
+            border: 1px solid #e8d9cc;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(145deg, #8b5a2b, #b48b6a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            margin: 0 auto 1rem;
+            border: 4px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .profile-header h1 {
+            color: #2c1810;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-header p {
+            color: #b48b6a;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background: #e5ffe5;
+            color: #006600;
+            border: 1px solid #ccffcc;
+            display: block;
+        }
+
+        .message.error {
+            background: #ffe5e5;
+            color: #cc0000;
+            border: 1px solid #ffcccc;
+            display: block;
+        }
+
+        .profile-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f9f5f0;
+            border-radius: 30px;
+        }
+
+        .section-title {
+            color: #8b5a2b;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .info-label {
+            width: 120px;
+            color: #6b4f3a;
+            font-weight: 500;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #2c1810;
+            font-weight: 600;
+        }
+
+        .edit-form {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        .edit-form.show {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #8b5a2b;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: white;
+            border: 2px solid #e8d9cc;
+            border-radius: 40px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #8b5a2b;
+            outline: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #8b5a2b;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: #6b4f3a;
+            font-size: 0.9rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #6b431d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f0e5d8;
+            color: #8b5a2b;
+            border: 1px solid #8b5a2b;
+        }
+
+        .btn-secondary:hover {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ff4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #cc0000;
+        }
+
+        .btn:disabled {
+            background: #b48b6a;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .password-requirements {
+            background: #f9f5f0;
+            padding: 1rem;
+            border-radius: 30px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .requirement {
+            color: #b48b6a;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement.met {
+            color: #006600;
+        }
+
+        @media (max-width: 768px) {
+            .profile-card {
+                padding: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .info-row {
+                flex-direction: column;
+            }
+            
+            .info-label {
+                width: 100%;
+                margin-bottom: 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            مشاهد
+            <span>حل واربح</span>
+        </a>
+        <div class="user-menu">
+            <div class="points" id="pointsDisplay">جاري التحميل...</div>
+            <a href="watch.html" class="back-btn">⬅️ العودة</a>
+        </div>
+    </nav>
+
+    <div class="main">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    👤
+                </div>
+                <h1 id="profileName">جاري التحميل...</h1>
+                <p id="profileEmail">جاري التحميل...</p>
+            </div>
+
+            <div id="messageBox" class="message"></div>
+
+            <div class="profile-section">
+                <div class="section-title">
+                    <span>📋</span> المعلومات الأساسية
+                </div>
+                
+                <div id="infoDisplay">
+                    <div class="info-row">
+                        <span class="info-label">الاسم:</span>
+                        <span class="info-value" id="displayName">جاري التحميل...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">البريد الإلكتروني:</span>
+                        <span class="info-value" id="displayEmail">جاري التحميل...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">عضو منذ:</span>
+                        <span class="info-value" id="displayJoined">جاري التحميل...</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="showEditForm()" style="margin-top: 1rem;">✏️ تعديل الاسم</button>
+                </div>
+
+                <div id="editForm" class="edit-form">
+                    <div class="form-group">
+                        <label>الاسم الجديد</label>
+                        <input type="text" id="newName" placeholder="أدخل الاسم الجديد">
+                    </div>
+                    <div class="action-buttons" style="margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="updateName()">💾 حفظ التغييرات</button>
+                        <button class="btn btn-secondary" onclick="hideEditForm()">❌ إلغاء</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-title">
+                    <span>📊</span> إحصائيات العمليات
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number" id="statPoints">0</div>
+                        <div class="stat-label">إجمالي النقاط</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="statTotalOperations">0</div>
+                        <div class="stat-label">إجمالي العمليات</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="statTodayOperations">0</div>
+                        <div class="stat-label">عمليات اليوم</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="statRedemptions">0</div>
+                        <div class="stat-label">استبدالات</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-title">
+                    <span>🔒</span> الأمان
+                </div>
+                
+                <div id="passwordForm">
+                    <div class="form-group">
+                        <label>كلمة المرور الحالية</label>
+                        <input type="password" id="currentPassword" placeholder="********">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور الجديدة</label>
+                        <input type="password" id="newPassword" placeholder="********" oninput="validateNewPassword()">
+                    </div>
+                    
+                    <div class="password-requirements" id="passwordRequirements">
+                        <div class="requirement" id="reqLength">
+                            <span>🔴</span> 8 أحرف على الأقل
+                        </div>
+                        <div class="requirement" id="reqNumber">
+                            <span>🔴</span> رقم واحد على الأقل
+                        </div>
+                        <div class="requirement" id="reqLetter">
+                            <span>🔴</span> حرف واحد على الأقل
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور الجديدة</label>
+                        <input type="password" id="confirmPassword" placeholder="********" oninput="checkPasswordMatch()">
+                    </div>
+                    <div id="passwordMatchMessage" style="color: #cc0000; margin-bottom: 1rem; display: none;">كلمة المرور غير متطابقة</div>
+                    
+                    <button class="btn btn-primary" id="changePasswordBtn" onclick="changePassword()" disabled>🔐 تغيير كلمة المرور</button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-danger" onclick="logout()">🚪 تسجيل خروج</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = 'https://bybisjlyjjwprruzukrx.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5Ymlzamx5amp3cHJydXp1a3J4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxMDk5NTMsImV4cCI6MjA4NzY4NTk1M30.zzhjbZ-WpcZ1TfS1xeMS5u0qKZN1rn-TimnW8tVnfGM';
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+        let currentUser = null;
+        let currentProfile = null;
+
+        window.onload = async function() {
+            await loadUserData();
+        };
+
+        async function loadUserData() {
+            try {
+                const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+                
+                if (userError || !user) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                currentUser = user;
+                
+                const { data: profile, error: profileError } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', user.id)
+                    .single();
+
+                if (profileError) {
+                    console.error('خطأ في جلب الملف الشخصي:', profileError);
+                    return;
+                }
+
+                currentProfile = profile;
+                updateDisplay();
+                
+            } catch (error) {
+                console.error('خطأ:', error);
+                showMessage('حدث خطأ في تحميل البيانات', 'error');
+            }
+        }
+
+        function updateDisplay() {
+            if (!currentProfile || !currentUser) return;
+
+            document.getElementById('pointsDisplay').textContent = currentProfile.points + ' نقطة';
+            document.getElementById('profileName').textContent = currentProfile.name || 'مستخدم';
+            document.getElementById('profileEmail').textContent = currentUser.email || '';
+            
+            document.getElementById('displayName').textContent = currentProfile.name || 'غير محدد';
+            document.getElementById('displayEmail').textContent = currentUser.email || 'غير محدد';
+            
+            const joinedDate = new Date(currentProfile.created_at);
+            document.getElementById('displayJoined').textContent = joinedDate.toLocaleDateString('ar-EG');
+            
+            document.getElementById('statPoints').textContent = currentProfile.points || 0;
+            document.getElementById('statTotalOperations').textContent = currentProfile.total_views || 0;
+            document.getElementById('statTodayOperations').textContent = currentProfile.today_views || 0;
+            document.getElementById('statRedemptions').textContent = currentProfile.redemptions || 0;
+        }
+
+        function showMessage(text, type) {
+            const box = document.getElementById('messageBox');
+            box.textContent = text;
+            box.className = `message ${type}`;
+        }
+
+        function showEditForm() {
+            document.getElementById('infoDisplay').style.display = 'none';
+            document.getElementById('editForm').classList.add('show');
+            document.getElementById('newName').value = currentProfile.name || '';
+        }
+
+        function hideEditForm() {
+            document.getElementById('infoDisplay').style.display = 'block';
+            document.getElementById('editForm').classList.remove('show');
+        }
+
+        async function updateName() {
+            const newName = document.getElementById('newName').value.trim();
+            
+            if (!newName) {
+                showMessage('الرجاء إدخال الاسم الجديد', 'error');
+                return;
+            }
+
+            try {
+                const { error: profileError } = await supabaseClient
+                    .from('profiles')
+                    .update({ name: newName })
+                    .eq('id', currentUser.id);
+
+                if (profileError) {
+                    showMessage('خطأ في تحديث الاسم: ' + profileError.message, 'error');
+                    return;
+                }
+
+                const { error: authError } = await supabaseClient.auth.updateUser({
+                    data: { name: newName }
+                });
+
+                if (authError) {
+                    showMessage('خطأ في تحديث البيانات: ' + authError.message, 'error');
+                    return;
+                }
+
+                currentProfile.name = newName;
+                updateDisplay();
+                
+                hideEditForm();
+                showMessage('تم تحديث الاسم بنجاح', 'success');
+                
+            } catch (error) {
+                showMessage('حدث خطأ في الاتصال', 'error');
+            }
+        }
+
+        function validateNewPassword() {
+            const password = document.getElementById('newPassword').value;
+            
+            const hasLength = password.length >= 8;
+            const hasNumber = /[0-9]/.test(password);
+            const hasLetter = /[a-zA-Z]/.test(password);
+            
+            document.getElementById('reqLength').innerHTML = hasLength ? '✅ 8 أحرف على الأقل' : '🔴 8 أحرف على الأقل';
+            document.getElementById('reqLength').className = hasLength ? 'requirement met' : 'requirement';
+            
+            document.getElementById('reqNumber').innerHTML = hasNumber ? '✅ رقم واحد على الأقل' : '🔴 رقم واحد على الأقل';
+            document.getElementById('reqNumber').className = hasNumber ? 'requirement met' : 'requirement';
+            
+            document.getElementById('reqLetter').innerHTML = hasLetter ? '✅ حرف واحد على الأقل' : '🔴 حرف واحد على الأقل';
+            document.getElementById('reqLetter').className = hasLetter ? 'requirement met' : 'requirement';
+            
+            checkPasswordMatch();
+        }
+
+        function checkPasswordMatch() {
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            const matchMessage = document.getElementById('passwordMatchMessage');
+            const changeBtn = document.getElementById('changePasswordBtn');
+            
+            const isValid = newPass.length >= 8 && /[0-9]/.test(newPass) && /[a-zA-Z]/.test(newPass);
+            
+            if (confirmPass) {
+                if (newPass !== confirmPass) {
+                    matchMessage.style.display = 'block';
+                    changeBtn.disabled = true;
+                } else {
+                    matchMessage.style.display = 'none';
+                    changeBtn.disabled = !isValid;
+                }
+            } else {
+                matchMessage.style.display = 'none';
+                changeBtn.disabled = true;
+            }
+        }
+
+        async function changePassword() {
+            const currentPass = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+
+            if (!currentPass || !newPass) {
+                showMessage('أدخل كلمة المرور الحالية والجديدة', 'error');
+                return;
+            }
+
+            try {
+                const { error: signInError } = await supabaseClient.auth.signInWithPassword({
+                    email: currentUser.email,
+                    password: currentPass
+                });
+
+                if (signInError) {
+                    showMessage('كلمة المرور الحالية غير صحيحة', 'error');
+                    return;
+                }
+
+                const { error: updateError } = await supabaseClient.auth.updateUser({
+                    password: newPass
+                });
+
+                if (updateError) {
+                    showMessage('خطأ في تغيير كلمة المرور: ' + updateError.message, 'error');
+                } else {
+                    showMessage('تم تغيير كلمة المرور بنجاح', 'success');
+                    
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                    document.getElementById('changePasswordBtn').disabled = true;
+                }
+                
+            } catch (error) {
+                showMessage('حدث خطأ في الاتصال', 'error');
+            }
+        }
+
+        async function logout() {
+            await supabaseClient.auth.signOut();
+            window.location.href = 'index.html';
+        }
+    </script>
+	<script>
+    // ===== نظام الدخول السريع للأدمن عبر Console =====
+    (function() {
+        // كلمة السر السريعة (غيرها لأي رقم تحبه)
+        const ADMIN_SECRET = 'ali29011977'; // غيّره لرقمك السري
+        
+        // متغير لتخزين حالة الأدمن
+        let isAdminMode = false;
+        
+        // دالة تفعيل وضع الأدمن (تناداها من Console)
+        window.enableAdminMode = function(secret) {
+            if (secret === ADMIN_SECRET) {
+                isAdminMode = true;
+                showAdminControls();
+                console.log('%c✅ وضع الأدمن مفعل!', 'color: green; font-size: 16px; font-weight: bold;');
+                console.log('%cالآن تظهر لك أزرار التحكم في الصفحة', 'color: blue;');
+            } else {
+                console.log('%c❌ كود غير صحيح', 'color: red; font-size: 16px;');
+            }
+        };
+        
+        // دالة إخفاء وضع الأدمن
+        window.disableAdminMode = function() {
+            isAdminMode = false;
+            hideAdminControls();
+            console.log('%c🔴 تم إلغاء وضع الأدمن', 'color: orange;');
+        };
+        
+        // دالة عرض أزرار التحكم
+        function showAdminControls() {
+            // نضيف ستايل لأزرار الأدمن
+            const style = document.createElement('style');
+            style.id = 'admin-style';
+            style.textContent = `
+                .admin-panel {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: #8b5a2b;
+                    color: white;
+                    padding: 15px;
+                    border-radius: 30px;
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                    z-index: 9999;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    min-width: 220px;
+                    border: 2px solid white;
+                }
+                .admin-panel h4 {
+                    margin: 0 0 10px 0;
+                    text-align: center;
+                    border-bottom: 1px solid rgba(255,255,255,0.3);
+                    padding-bottom: 5px;
+                    font-size: 1.1rem;
+                }
+                .admin-btn {
+                    background: white;
+                    color: #8b5a2b;
+                    border: none;
+                    padding: 8px 15px;
+                    border-radius: 40px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                    font-size: 0.9rem;
+                }
+                .admin-btn:hover {
+                    background: #f0e5d8;
+                    transform: translateX(-5px);
+                }
+                .admin-close {
+                    position: absolute;
+                    top: 5px;
+                    left: 10px;
+                    cursor: pointer;
+                    font-size: 18px;
+                    color: white;
+                    background: transparent;
+                    border: none;
+                }
+                .admin-close:hover {
+                    color: #ffcccc;
+                }
+                .admin-badge {
+                    background: #8b5a2b;
+                    color: white;
+                    padding: 5px 15px;
+                    border-radius: 40px;
+                    font-weight: 700;
+                    font-size: 0.9rem;
+                    margin-bottom: 10px;
+                    text-align: center;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // ننشئ لوحة التحكم
+            const panel = document.createElement('div');
+            panel.id = 'admin-panel';
+            panel.className = 'admin-panel';
+            panel.innerHTML = `
+                <button class="admin-close" onclick="disableAdminMode()">✖</button>
+                <div class="admin-badge">👑 لوحة تحكم الأدمن</div>
+                <button class="admin-btn" onclick="showAllRequests()">📋 عرض كل الطلبات</button>
+                <button class="admin-btn" onclick="showStats()">📊 عرض الإحصائيات</button>
+                <button class="admin-btn" onclick="quickApprove()">✅ موافقة على آخر طلب</button>
+                <button class="admin-btn" onclick="openAdminDashboard()">🖥️ فتح لوحة التحكم الكاملة</button>
+            `;
+            document.body.appendChild(panel);
+            
+            // نضيف كمان زر في القائمة المنسدلة (إذا موجودة)
+            const dropdownFooter = document.querySelector('.dropdown-footer');
+            if (dropdownFooter) {
+                const adminBtn = document.createElement('button');
+                adminBtn.className = 'menu-btn';
+                adminBtn.style.background = '#8b5a2b';
+                adminBtn.style.color = 'white';
+                adminBtn.innerHTML = '👑 لوحة الأدمن';
+                adminBtn.onclick = openAdminDashboard;
+                dropdownFooter.appendChild(adminBtn);
+            }
+        }
+        
+        // دالة إخفاء أزرار التحكم
+        function hideAdminControls() {
+            const panel = document.getElementById('admin-panel');
+            if (panel) panel.remove();
+            
+            const style = document.getElementById('admin-style');
+            if (style) style.remove();
+            
+            // نرجع الأزرار لوضعها الطبيعي
+            location.reload(); // نعيد تحميل الصفحة عشان نضمن الاختفاء
+        }
+        
+        // دالة فتح لوحة التحكم الكاملة
+        function openAdminDashboard() {
+            // نفتح صفحة admin.html في نافذة جديدة
+            window.open('admin.html', '_blank');
+        }
+        
+        // دوال مساعدة (تشتغل من Console)
+        window.showAllRequests = function() {
+            if (!isAdminMode) {
+                console.log('%c❌ يجب تفعيل وضع الأدمن أولاً', 'color: red;');
+                return;
+            }
+            console.log('%c📋 جاري تحميل كل الطلبات...', 'color: blue;');
+            // هنا نجيب الطلبات من Supabase
+            loadAllRequestsFromConsole();
+        };
+        
+        window.showStats = function() {
+            if (!isAdminMode) {
+                console.log('%c❌ يجب تفعيل وضع الأدمن أولاً', 'color: red;');
+                return;
+            }
+            console.log('%c📈 إحصائيات الموقع:', 'color: green; font-weight: bold;');
+            // نجيب الإحصائيات
+            loadStatsFromConsole();
+        };
+        
+        window.quickApprove = function() {
+            if (!isAdminMode) {
+                console.log('%c❌ يجب تفعيل وضع الأدمن أولاً', 'color: red;');
+                return;
+            }
+            console.log('%c✅ جاري الموافقة على آخر طلب...', 'color: green;');
+            // نوافق على آخر طلب
+            approveLastRequest();
+        };
+        
+        // ===== دوال مساعدة للاتصال بـ Supabase =====
+        async function loadAllRequestsFromConsole() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('redemptions')
+                    .select('*, profiles(name, email)')
+                    .order('created_at', { ascending: false });
+                    
+                if (error) throw error;
+                
+                console.table(data.map(r => ({
+                    المستخدم: r.profiles?.name,
+                    البطاقة: r.card_name,
+                    النقاط: r.points_used,
+                    الحالة: r.status,
+                    التاريخ: new Date(r.created_at).toLocaleDateString('ar-EG')
+                })));
+                
+            } catch (e) {
+                console.error('خطأ:', e);
+            }
+        }
+        
+        async function loadStatsFromConsole() {
+            try {
+                const { count: users } = await supabaseClient.from('profiles').select('*', { count: 'exact', head: true });
+                const { count: requests } = await supabaseClient.from('redemptions').select('*', { count: 'exact', head: true });
+                const { count: pending } = await supabaseClient.from('redemptions').select('*', { count: 'exact', head: true }).eq('status', 'pending');
+                
+                console.log(`👥 المستخدمين: ${users}`);
+                console.log(`📋 إجمالي الطلبات: ${requests}`);
+                console.log(`⏳ طلبات معلقة: ${pending}`);
+                
+            } catch (e) {
+                console.error('خطأ:', e);
+            }
+        }
+        
+        async function approveLastRequest() {
+            try {
+                const { data: lastRequest } = await supabaseClient
+                    .from('redemptions')
+                    .select('*')
+                    .eq('status', 'pending')
+                    .order('created_at', { ascending: false })
+                    .limit(1)
+                    .single();
+                    
+                if (!lastRequest) {
+                    console.log('%c❌ لا توجد طلبات معلقة', 'color: red;');
+                    return;
+                }
+                
+                const code = prompt('أدخل كود البطاقة:', '');
+                if (!code) return;
+                
+                await supabaseClient
+                    .from('redemptions')
+                    .update({
+                        status: 'approved',
+                        code: code,
+                        processed_at: new Date().toISOString()
+                    })
+                    .eq('id', lastRequest.id);
+                    
+                console.log(`%c✅ تمت الموافقة على طلب ${lastRequest.card_name}`, 'color: green;');
+                
+            } catch (e) {
+                console.error('خطأ:', e);
+            }
+        }
+        
+        // ===== نضيف تذكير في Console عند تحميل الصفحة =====
+        console.log('%c🔐 لوحة تحكم الأدمن', 'color: #8b5a2b; font-size: 14px; font-weight: bold;');
+        console.log('%cاكتب: enableAdminMode(2025) لتفعيل وضع الأدمن', 'color: #6b4f3a;');
+        console.log('%cبعد ما تخلص: disableAdminMode()', 'color: #6b4f3a;');
+        console.log('%cأو: openAdminDashboard() لفتح لوحة التحكم الكاملة', 'color: #6b4f3a;');
+        
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهد - سجل العمليات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', -apple-system, sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8d9cc 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #ffffffdd;
+            backdrop-filter: blur(10px);
+            padding: 1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #b48b6a;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #8b5a2b;
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            display: block;
+            color: #b48b6a;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .points {
+            background: #8b5a2b;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 2px solid #8b5a2b;
+            color: #8b5a2b;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2c1810;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #6b4f3a;
+            font-size: 1.1rem;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 30px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(139, 90, 43, 0.1);
+            border: 1px solid #e8d9cc;
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #8b5a2b;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: #6b4f3a;
+            font-size: 0.9rem;
+        }
+
+        .filter-section {
+            background: white;
+            border-radius: 50px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 20px rgba(139, 90, 43, 0.1);
+            border: 1px solid #e8d9cc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1.5rem;
+            background: #f9f5f0;
+            border: 1px solid #e8d9cc;
+            border-radius: 40px;
+            color: #6b4f3a;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-tab:hover {
+            border-color: #8b5a2b;
+            color: #8b5a2b;
+        }
+
+        .filter-tab.active {
+            background: #8b5a2b;
+            color: white;
+            border-color: #8b5a2b;
+        }
+
+        .date-picker {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .date-input {
+            padding: 0.5rem 1rem;
+            border: 1px solid #e8d9cc;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #2c1810;
+        }
+
+        .history-list {
+            background: white;
+            border-radius: 50px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(139, 90, 43, 0.1);
+            border: 1px solid #e8d9cc;
+        }
+
+        .history-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding: 1rem;
+            background: #f9f5f0;
+            border-radius: 40px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #8b5a2b;
+        }
+
+        .history-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding: 1rem;
+            border-bottom: 1px solid #e8d9cc;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .history-item:hover {
+            background: #f9f5f0;
+            border-radius: 30px;
+        }
+
+        .history-date {
+            color: #2c1810;
+            font-weight: 500;
+        }
+
+        .history-time {
+            color: #6b4f3a;
+            font-size: 0.9rem;
+        }
+
+        .history-points {
+            color: #8b5a2b;
+            font-weight: 700;
+            background: #f0e5d8;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            text-align: center;
+            width: fit-content;
+        }
+
+        .history-type {
+            color: #6b4f3a;
+            font-size: 0.9rem;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #e8d9cc;
+            border-radius: 50%;
+            color: #6b4f3a;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .page-btn:hover {
+            border-color: #8b5a2b;
+            color: #8b5a2b;
+        }
+
+        .page-btn.active {
+            background: #8b5a2b;
+            color: white;
+            border-color: #8b5a2b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #b48b6a;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        .message.error {
+            background: #ffe5e5;
+            color: #cc0000;
+            border: 1px solid #ffcccc;
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #8b5a2b;
+        }
+
+        @media (max-width: 768px) {
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .history-header {
+                display: none;
+            }
+            
+            .history-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+                text-align: center;
+                border: 1px solid #e8d9cc;
+                border-radius: 30px;
+                margin-bottom: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .history-points {
+                margin: 0 auto;
+            }
+            
+            .filter-section {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            مشاهد
+            <span>حل واربح</span>
+        </a>
+        <div class="user-menu">
+            <div class="points" id="pointsDisplay">جاري التحميل...</div>
+            <a href="watch.html" class="back-btn">⬅️ العودة</a>
+        </div>
+    </nav>
+
+    <div class="main">
+        <div class="page-header">
+            <h1>📊 سجل العمليات</h1>
+            <p>جميع العمليات الحسابية التي قمت بحلها مع التفاصيل</p>
+        </div>
+
+        <div id="messageBox" class="message"></div>
+
+        <!-- إحصائيات سريعة -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon">🧮</div>
+                <div class="stat-value" id="totalOperations">0</div>
+                <div class="stat-label">إجمالي العمليات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value" id="totalPoints">0</div>
+                <div class="stat-label">إجمالي النقاط</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-value" id="todayOperations">0</div>
+                <div class="stat-label">عمليات اليوم</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value" id="avgDaily">0</div>
+                <div class="stat-label">المعدل اليومي</div>
+            </div>
+        </div>
+
+        <!-- فلترة -->
+        <div class="filter-section">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterHistory('all')">الكل</button>
+                <button class="filter-tab" onclick="filterHistory('today')">اليوم</button>
+                <button class="filter-tab" onclick="filterHistory('week')">هذا الأسبوع</button>
+                <button class="filter-tab" onclick="filterHistory('month')">هذا الشهر</button>
+            </div>
+            <div class="date-picker">
+                <input type="date" id="startDate" class="date-input" onchange="filterByDateRange()">
+                <span>إلى</span>
+                <input type="date" id="endDate" class="date-input" onchange="filterByDateRange()">
+            </div>
+        </div>
+
+        <!-- قائمة العمليات -->
+        <div class="history-list">
+            <div class="history-header">
+                <span>التاريخ والوقت</span>
+                <span>النقاط</span>
+                <span>النوع</span>
+                <span>التفاصيل</span>
+            </div>
+            <div id="historyContainer">
+                <div class="loading" id="loadingIndicator">جاري تحميل البيانات...</div>
+            </div>
+            
+            <!-- الترقيم الصفحات -->
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = 'https://bybisjlyjjwprruzukrx.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5Ymlzamx5amp3cHJydXp1a3J4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxMDk5NTMsImV4cCI6MjA4NzY4NTk1M30.zzhjbZ-WpcZ1TfS1xeMS5u0qKZN1rn-TimnW8tVnfGM';
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+        let currentUser = null;
+        let currentProfile = null;
+        let allHistory = [];
+        let filteredHistory = [];
+        let currentPage = 1;
+        const itemsPerPage = 10;
+
+        window.onload = async function() {
+            await loadUserData();
+        };
+
+        async function loadUserData() {
+            try {
+                const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+                
+                if (userError || !user) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                currentUser = user;
+                
+                // جلب الملف الشخصي
+                const { data: profile, error: profileError } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', user.id)
+                    .single();
+
+                if (profileError) {
+                    console.error('خطأ في جلب الملف الشخصي:', profileError);
+                    return;
+                }
+
+                currentProfile = profile;
+                document.getElementById('pointsDisplay').textContent = profile.points + ' نقطة';
+
+                // جلب سجل العمليات
+                await loadHistory();
+                
+            } catch (error) {
+                console.error('خطأ:', error);
+                showMessage('حدث خطأ في تحميل البيانات', 'error');
+            }
+        }
+
+        async function loadHistory() {
+            try {
+                const { data: history, error: historyError } = await supabaseClient
+                    .from('watch_history')
+                    .select('*')
+                    .eq('user_id', currentUser.id)
+                    .order('watched_at', { ascending: false });
+
+                if (historyError) {
+                    console.error('خطأ في جلب السجل:', historyError);
+                    return;
+                }
+
+                allHistory = history || [];
+                filteredHistory = [...allHistory];
+                
+                updateStats();
+                displayHistory();
+                
+            } catch (error) {
+                console.error('خطأ:', error);
+            }
+        }
+
+        function updateStats() {
+            const total = allHistory.length;
+            const points = allHistory.reduce((sum, item) => sum + item.points_earned, 0);
+            
+            const today = new Date().toDateString();
+            const todayCount = allHistory.filter(item => {
+                return new Date(item.watched_at).toDateString() === today;
+            }).length;
+
+            // حساب المعدل اليومي (آخر 30 يوم)
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            
+            const last30Days = allHistory.filter(item => {
+                return new Date(item.watched_at) >= thirtyDaysAgo;
+            }).length;
+            
+            const avgDaily = (last30Days / 30).toFixed(1);
+
+            document.getElementById('totalOperations').textContent = total;
+            document.getElementById('totalPoints').textContent = points;
+            document.getElementById('todayOperations').textContent = todayCount;
+            document.getElementById('avgDaily').textContent = avgDaily;
+        }
+
+        function displayHistory() {
+            const container = document.getElementById('historyContainer');
+            const paginationDiv = document.getElementById('pagination');
+            
+            if (filteredHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>لا توجد عمليات بعد</h3>
+                        <p>ابدأ بحل العمليات الحسابية لجمع النقاط</p>
+                    </div>
+                `;
+                paginationDiv.innerHTML = '';
+                return;
+            }
+
+            // حساب الصفحات
+            const totalPages = Math.ceil(filteredHistory.length / itemsPerPage);
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageItems = filteredHistory.slice(start, end);
+
+            // عرض العناصر
+            container.innerHTML = pageItems.map(item => {
+                const date = new Date(item.watched_at);
+                const dateStr = date.toLocaleDateString('ar-EG');
+                const timeStr = date.toLocaleTimeString('ar-EG', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                
+                return `
+                    <div class="history-item">
+                        <div>
+                            <div class="history-date">${dateStr}</div>
+                            <div class="history-time">${timeStr}</div>
+                        </div>
+                        <div>
+                            <span class="history-points">+${item.points_earned} نقطة</span>
+                        </div>
+                        <div class="history-type">عملية حسابية</div>
+                        <div class="history-type">تم الحل بنجاح</div>
+                    </div>
+                `;
+            }).join('');
+
+            // عرض أزرار الصفحات
+            let paginationHtml = '';
+            for (let i = 1; i <= totalPages; i++) {
+                paginationHtml += `
+                    <button class="page-btn ${i === currentPage ? 'active' : ''}" 
+                            onclick="goToPage(${i})">${i}</button>
+                `;
+            }
+            paginationDiv.innerHTML = paginationHtml;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            displayHistory();
+        }
+
+        function filterHistory(filter) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const now = new Date();
+            let startDate = new Date();
+
+            switch(filter) {
+                case 'today':
+                    startDate = new Date(now.setHours(0,0,0,0));
+                    break;
+                case 'week':
+                    startDate.setDate(now.getDate() - 7);
+                    break;
+                case 'month':
+                    startDate.setMonth(now.getMonth() - 1);
+                    break;
+                default:
+                    filteredHistory = [...allHistory];
+                    currentPage = 1;
+                    displayHistory();
+                    return;
+            }
+
+            filteredHistory = allHistory.filter(item => {
+                return new Date(item.watched_at) >= startDate;
+            });
+
+            currentPage = 1;
+            displayHistory();
+        }
+
+        function filterByDateRange() {
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+
+            if (!start || !end) return;
+
+            const startDate = new Date(start);
+            const endDate = new Date(end);
+            endDate.setHours(23, 59, 59, 999);
+
+            filteredHistory = allHistory.filter(item => {
+                const itemDate = new Date(item.watched_at);
+                return itemDate >= startDate && itemDate <= endDate;
+            });
+
+            currentPage = 1;
+            displayHistory();
+        }
+
+        function showMessage(text, type) {
+            const box = document.getElementById('messageBox');
+            box.textContent = text;
+            box.className = `message ${type}`;
+        }
+    </script>
+</body>
+</html>

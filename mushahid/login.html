@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهد - تسجيل الدخول</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', -apple-system, sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8d9cc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: 50px;
+            padding: 3rem;
+            box-shadow: 0 30px 60px rgba(139, 90, 43, 0.1);
+            border: 1px solid #e8d9cc;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo a {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #8b5a2b;
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            display: block;
+            color: #b48b6a;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e8d9cc;
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.8rem;
+            background: transparent;
+            border: none;
+            color: #b48b6a;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        .message.error {
+            background: #ffe5e5;
+            color: #cc0000;
+            border: 1px solid #ffcccc;
+        }
+
+        .message.success {
+            background: #e5ffe5;
+            color: #006600;
+            border: 1px solid #ccffcc;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #8b5a2b;
+            font-weight: 500;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: #f9f5f0;
+            border: 2px solid #e8d9cc;
+            border-radius: 40px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #8b5a2b;
+            outline: none;
+        }
+
+        .form-group input.error {
+            border-color: #cc0000;
+            background: #fff5f5;
+        }
+
+        .form-group input.valid {
+            border-color: #006600;
+            background: #f5fff5;
+        }
+
+        .password-toggle {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #b48b6a;
+            background: transparent;
+            border: none;
+            padding: 5px;
+            z-index: 2;
+        }
+
+        .password-toggle:hover {
+            color: #8b5a2b;
+        }
+
+        .error-message {
+            color: #cc0000;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            margin-right: 1rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            color: #006600;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            margin-right: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 1rem;
+            background: #8b5a2b;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 1rem 0;
+        }
+
+        .btn-auth:hover:not(:disabled) {
+            background: #6b431d;
+            transform: translateY(-2px);
+        }
+
+        .btn-auth:disabled {
+            background: #b48b6a;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .auth-footer {
+            text-align: center;
+            color: #b48b6a;
+            margin-top: 1rem;
+        }
+
+        .auth-footer a {
+            color: #8b5a2b;
+            text-decoration: none;
+        }
+
+        .password-requirements {
+            background: #f9f5f0;
+            padding: 1rem;
+            border-radius: 30px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .requirement {
+            color: #b48b6a;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement.met {
+            color: #006600;
+        }
+
+        @media (max-width: 480px) {
+            .auth-box {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="logo">
+                <a href="index.html">مشاهد</a>
+                <span>شاهد واكسب</span>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="loginTabBtn" type="button">دخول</button>
+                <button class="tab-btn" id="signupTabBtn" type="button">حساب جديد</button>
+            </div>
+
+            <div id="messageBox" class="message"></div>
+
+            <!-- نموذج الدخول -->
+            <div id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" placeholder="example@gmail.com" oninput="validateLoginEmail()">
+                    <div class="error-message" id="loginEmailError">البريد الإلكتروني يجب أن يحتوي على @gmail.com</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="loginPassword" placeholder="********" oninput="validateLoginPassword()">
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('loginPassword', this)">👁️</button>
+                    </div>
+                    <div class="error-message" id="loginPasswordError">كلمة المرور يجب أن تكون 8 أحرف على الأقل</div>
+                </div>
+
+                <button class="btn-auth" id="loginBtn" onclick="handleLogin()" disabled type="button">دخول</button>
+            </div>
+
+            <!-- نموذج تسجيل جديد -->
+            <div id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label>الاسم كاملاً</label>
+                    <input type="text" id="signupName" placeholder="الاسم واللقب" oninput="validateSignup()">
+                </div>
+
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="signupEmail" placeholder="example@gmail.com" oninput="validateSignup()">
+                    <div class="error-message" id="signupEmailError">البريد الإلكتروني يجب أن يحتوي على @gmail.com</div>
+                    <div class="success-message" id="signupEmailSuccess">✓ بريد إلكتروني صحيح</div>
+                </div>
+
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="signupPassword" placeholder="********" oninput="validateSignup()">
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signupPassword', this)">👁️</button>
+                    </div>
+                    
+                    <div class="password-requirements" id="passwordRequirements">
+                        <div class="requirement" id="reqLength">
+                            <span>🔴</span> 8 أحرف على الأقل
+                        </div>
+                        <div class="requirement" id="reqNumber">
+                            <span>🔴</span> رقم واحد على الأقل
+                        </div>
+                        <div class="requirement" id="reqLetter">
+                            <span>🔴</span> حرف واحد على الأقل
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>تأكيد كلمة المرور</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="signupConfirm" placeholder="********" oninput="validateSignup()">
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signupConfirm', this)">👁️</button>
+                    </div>
+                    <div class="error-message" id="confirmError">كلمة المرور غير متطابقة</div>
+                    <div class="success-message" id="confirmSuccess">✓ كلمة المرور متطابقة</div>
+                </div>
+
+                <button class="btn-auth" id="signupBtn" onclick="handleSignup()" disabled type="button">إنشاء حساب</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = 'https://bybisjlyjjwprruzukrx.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5Ymlzamx5amp3cHJydXp1a3J4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxMDk5NTMsImV4cCI6MjA4NzY4NTk1M30.zzhjbZ-WpcZ1TfS1xeMS5u0qKZN1rn-TimnW8tVnfGM';
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+        function togglePasswordVisibility(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                button.textContent = '🔒';
+            } else {
+                input.type = 'password';
+                button.textContent = '👁️';
+            }
+        }
+
+        document.getElementById('loginTabBtn').addEventListener('click', function() {
+            this.classList.add('active');
+            document.getElementById('signupTabBtn').classList.remove('active');
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('messageBox').style.display = 'none';
+        });
+
+        document.getElementById('signupTabBtn').addEventListener('click', function() {
+            this.classList.add('active');
+            document.getElementById('loginTabBtn').classList.remove('active');
+            document.getElementById('signupForm').classList.add('active');
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('messageBox').style.display = 'none';
+        });
+
+        function showMessage(text, type) {
+            const box = document.getElementById('messageBox');
+            box.textContent = text;
+            box.className = `message ${type}`;
+            box.style.display = 'block';
+        }
+
+        function isValidEmail(email) {
+            return email && email.includes('@gmail.com');
+        }
+
+        function isValidPassword(password) {
+            return password && password.length >= 8;
+        }
+
+        function validatePasswordStrength(password) {
+            const hasLength = password.length >= 8;
+            const hasNumber = /[0-9]/.test(password);
+            const hasLetter = /[a-zA-Z]/.test(password);
+            
+            document.getElementById('reqLength').innerHTML = hasLength ? '✅ 8 أحرف على الأقل' : '🔴 8 أحرف على الأقل';
+            document.getElementById('reqLength').className = hasLength ? 'requirement met' : 'requirement';
+            
+            document.getElementById('reqNumber').innerHTML = hasNumber ? '✅ رقم واحد على الأقل' : '🔴 رقم واحد على الأقل';
+            document.getElementById('reqNumber').className = hasNumber ? 'requirement met' : 'requirement';
+            
+            document.getElementById('reqLetter').innerHTML = hasLetter ? '✅ حرف واحد على الأقل' : '🔴 حرف واحد على الأقل';
+            document.getElementById('reqLetter').className = hasLetter ? 'requirement met' : 'requirement';
+            
+            return hasLength && hasNumber && hasLetter;
+        }
+
+        function validateLoginEmail() {
+            const email = document.getElementById('loginEmail').value;
+            const emailInput = document.getElementById('loginEmail');
+            const errorDiv = document.getElementById('loginEmailError');
+            
+            if (email && !isValidEmail(email)) {
+                emailInput.classList.add('error');
+                emailInput.classList.remove('valid');
+                errorDiv.classList.add('show');
+            } else if (email && isValidEmail(email)) {
+                emailInput.classList.remove('error');
+                emailInput.classList.add('valid');
+                errorDiv.classList.remove('show');
+            } else {
+                emailInput.classList.remove('error', 'valid');
+                errorDiv.classList.remove('show');
+            }
+            
+            validateLoginButton();
+        }
+
+        function validateLoginPassword() {
+            const password = document.getElementById('loginPassword').value;
+            const passwordInput = document.getElementById('loginPassword');
+            const errorDiv = document.getElementById('loginPasswordError');
+            
+            if (password && !isValidPassword(password)) {
+                passwordInput.classList.add('error');
+                passwordInput.classList.remove('valid');
+                errorDiv.classList.add('show');
+            } else if (password && isValidPassword(password)) {
+                passwordInput.classList.remove('error');
+                passwordInput.classList.add('valid');
+                errorDiv.classList.remove('show');
+            } else {
+                passwordInput.classList.remove('error', 'valid');
+                errorDiv.classList.remove('show');
+            }
+            
+            validateLoginButton();
+        }
+
+        function validateLoginButton() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const loginBtn = document.getElementById('loginBtn');
+            
+            if (isValidEmail(email) && isValidPassword(password)) {
+                loginBtn.disabled = false;
+            } else {
+                loginBtn.disabled = true;
+            }
+        }
+
+        function validateSignup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirm').value;
+            const signupBtn = document.getElementById('signupBtn');
+            
+            const emailInput = document.getElementById('signupEmail');
+            const emailError = document.getElementById('signupEmailError');
+            const emailSuccess = document.getElementById('signupEmailSuccess');
+            
+            if (email && !isValidEmail(email)) {
+                emailInput.classList.add('error');
+                emailInput.classList.remove('valid');
+                emailError.classList.add('show');
+                emailSuccess.classList.remove('show');
+            } else if (email && isValidEmail(email)) {
+                emailInput.classList.remove('error');
+                emailInput.classList.add('valid');
+                emailError.classList.remove('show');
+                emailSuccess.classList.add('show');
+            } else {
+                emailInput.classList.remove('error', 'valid');
+                emailError.classList.remove('show');
+                emailSuccess.classList.remove('show');
+            }
+            
+            validatePasswordStrength(password);
+            
+            const confirmInput = document.getElementById('signupConfirm');
+            const confirmError = document.getElementById('confirmError');
+            const confirmSuccess = document.getElementById('confirmSuccess');
+            
+            if (confirm && password !== confirm) {
+                confirmInput.classList.add('error');
+                confirmInput.classList.remove('valid');
+                confirmError.classList.add('show');
+                confirmSuccess.classList.remove('show');
+            } else if (confirm && password === confirm) {
+                confirmInput.classList.remove('error');
+                confirmInput.classList.add('valid');
+                confirmError.classList.remove('show');
+                confirmSuccess.classList.add('show');
+            } else {
+                confirmInput.classList.remove('error', 'valid');
+                confirmError.classList.remove('show');
+                confirmSuccess.classList.remove('show');
+            }
+            
+            const isEmailValid = isValidEmail(email);
+            const isPasswordStrong = password.length >= 8 && /[0-9]/.test(password) && /[a-zA-Z]/.test(password);
+            const isConfirmMatch = password === confirm && password !== '';
+            const isNameValid = name.trim() !== '';
+            
+            signupBtn.disabled = !(isNameValid && isEmailValid && isPasswordStrong && isConfirmMatch);
+        }
+
+        async function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const { data, error } = await supabaseClient.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+                if (error) {
+                    showMessage('خطأ في تسجيل الدخول: ' + error.message, 'error');
+                } else {
+                    showMessage('تم تسجيل الدخول بنجاح! جاري التحويل...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'watch.html';
+                    }, 1500);
+                }
+            } catch (err) {
+                showMessage('حدث خطأ في الاتصال', 'error');
+            }
+        }
+
+        async function handleSignup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+
+            try {
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: { name: name }
+                    }
+                });
+
+                if (error) {
+                    showMessage('خطأ في إنشاء الحساب: ' + error.message, 'error');
+                } else {
+                    showMessage('تم إنشاء الحساب بنجاح! جاري تسجيل الدخول...', 'success');
+                    
+                    const { error: loginError } = await supabaseClient.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+
+                    if (!loginError) {
+                        setTimeout(() => {
+                            window.location.href = 'watch.html';
+                        }, 2000);
+                    }
+                }
+            } catch (err) {
+                showMessage('حدث خطأ في الاتصال', 'error');
+            }
+        }
+
+        async function checkUser() {
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            if (user) {
+                window.location.href = 'watch.html';
+            }
+        }
+
+        window.onload = function() {
+            checkUser();
+        };
+    </script>
+</body>
+</html>

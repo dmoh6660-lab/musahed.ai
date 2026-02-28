@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهد - حل واربح</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', -apple-system, sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8d9cc 100%);
+            color: #2c1810;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #ffffffdd;
+            backdrop-filter: blur(10px);
+            padding: 1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #b48b6a;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #8b5a2b;
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            display: block;
+            color: #b48b6a;
+            font-weight: 400;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 2rem;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid #8b5a2b;
+            color: #8b5a2b;
+        }
+
+        .btn-login:hover {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .btn-signup {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .btn-signup:hover {
+            background: #6b431d;
+        }
+
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 6%;
+            flex: 1;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 60px;
+            padding: 4rem 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 20px 40px rgba(139, 90, 43, 0.1);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #2c1810;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            color: #8b5a2b;
+            font-weight: 900;
+            font-size: 4rem;
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #6b4f3a;
+            max-width: 700px;
+            margin: 1.5rem auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #8b5a2b;
+        }
+
+        .hero-stat-label {
+            color: #6b4f3a;
+            font-size: 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: #8b5a2b;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(139, 90, 43, 0.3);
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            background: #6b431d;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(139, 90, 43, 0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature {
+            background: white;
+            border-radius: 40px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(139, 90, 43, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(139, 90, 43, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature h3 {
+            font-size: 1.8rem;
+            color: #8b5a2b;
+            margin-bottom: 1rem;
+        }
+
+        .feature p {
+            color: #6b4f3a;
+            font-size: 1.1rem;
+        }
+
+        .how-it-works {
+            background: white;
+            border-radius: 60px;
+            padding: 4rem 3rem;
+            margin: 4rem 0;
+        }
+
+        .how-it-works h2 {
+            font-size: 2.5rem;
+            color: #2c1810;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #8b5a2b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            color: #8b5a2b;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: #6b4f3a;
+            font-size: 1.1rem;
+        }
+
+        .testimonials {
+            margin: 4rem 0;
+        }
+
+        .testimonials h2 {
+            font-size: 2.5rem;
+            color: #2c1810;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+            box-shadow: 0 15px 30px rgba(139, 90, 43, 0.1);
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: #2c1810;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: #e8d9cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .author-info h4 {
+            color: #8b5a2b;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: #b48b6a;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: #2c1810;
+            color: #e8d9cc;
+            padding: 3rem 6% 1.5rem;
+            margin-top: 4rem;
+            border-top: 2px solid #b48b6a;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-column h4 {
+            color: #b48b6a;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-column ul li a {
+            color: #e8d9cc;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #b48b6a;
+            padding-right: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #4a3323;
+            color: #b48b6a;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            color: #b48b6a;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .highlight {
+                font-size: 3rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stats {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            مشاهد
+            <span>حل واربح</span>
+        </a>
+        <div class="nav-buttons">
+            <a href="login.html" class="btn btn-login">دخول</a>
+            <a href="login.html" class="btn btn-signup">تسجيل</a>
+        </div>
+    </nav>
+
+    <div class="main">
+        <section class="hero">
+            <h1>
+                <span class="highlight">🧮 حل العمليات</span>
+                واكسب نقاطاً
+            </h1>
+            <p>أهلاً بك في مشاهد! هنا كل إجابة صحيحة = نقطة في رصيدك. اجمع النقاط واستبدلها ببطاقات الألعاب والهدايا.</p>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">1,000,000+</div>
+                    <div class="hero-stat-label">عملية محلولة</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">50,000+</div>
+                    <div class="hero-stat-label">مستخدم نشط</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">10,000+</div>
+                    <div class="hero-stat-label">بطاقة مبدلة</div>
+                </div>
+            </div>
+
+            <a href="login.html" class="cta-button">ابدأ التحدي الآن</a>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon">🧮</div>
+                <h3>عمليات بسيطة</h3>
+                <p>أسئلة حسابية سهلة، الكل يقدر يحلها ويجمع النقاط بسرعة.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>نتيجة فورية</h3>
+                <p>بعد كل إجابة صحيحة، النقاط تضاف لحسابك مباشرة.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎮</div>
+                <h3>استبدال النقاط</h3>
+                <p>حوّل نقاطك إلى بطاقات ألعاب، هدايا، والمزيد.</p>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2>كيف تعمل المنصة؟</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>سجل حساب</h3>
+                    <p>أنشئ حسابك مجاناً في دقيقة واحدة.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>حل العمليات</h3>
+                    <p>ابدأ بحل العمليات الحسابية البسيطة.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>اجمع واستبدل</h3>
+                    <p>اجمع النقاط واستبدلها بما تريد.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <h2>ماذا يقول مستخدمونا؟</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "موقع رائع! حللت 500 عملية وجمعت نقاط كافية لبطاقة Google Play. أنصح الجميع بالتسجيل."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h4>محمد</h4>
+                            <p>عضو منذ 6 أشهر</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "فكرة بسيطة لكنها رائعة. أحل عمليات في وقت فراغي وأجمع نقاط. أول مرة أشوف موقع يكافئ بهالطريقة."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h4>فاطمة</h4>
+                            <p>عضوة منذ 3 أشهر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>مشاهد</h4>
+                <ul>
+                    <li><a href="#">عن المنصة</a></li>
+                    <li><a href="#">كيف تعمل</a></li>
+                    <li><a href="#">المدونة</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>روابط مفيدة</h4>
+                <ul>
+                    <li><a href="#">اتصل بنا</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>استبدال النقاط</h4>
+                <ul>
+                    <li><a href="redeem.html">استبدال النقاط</a></li>
+                    <li><a href="redeem.html#googleplay">بطاقات Google Play</a></li>
+                    <li><a href="redeem.html#steam">بطاقات Steam</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>تابعنا</h4>
+                <ul>
+                    <li><a href="#">فيسبوك</a></li>
+                    <li><a href="#">تويتر</a></li>
+                    <li><a href="#">انستغرام</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 مشاهد - جميع الحقوق محفوظة</p>
+            <div class="social-icons">
+                <a href="#">📘</a>
+                <a href="#">🐦</a>
+                <a href="#">📷</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
